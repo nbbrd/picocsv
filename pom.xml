@@ -45,7 +45,7 @@
         <x.github.user>nbbrd</x.github.user>
         <x.github.repo>picocsv</x.github.repo>
 
-        <heylogs.version>0.19.1</heylogs.version>
+        <heylogs.version>0.20.0</heylogs.version>
     </properties>
 
     <dependencyManagement>
