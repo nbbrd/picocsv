@@ -152,9 +152,7 @@ Comments can be disabled by setting the `Csv.Format#comment` option to the null 
 Csv.Format noComment = Csv.Format.builder().comment('\0').build();
 ```
 
-> [!NOTE]
-> Note that this might lead to problems since binary data is allowed in [RFC-4180-bis](https://fastcsv.org/architecture/interpretation/#status-of-the-rfc).
-> It will be fixed in a future release.
+With this setting, the reader treats both `#` and `\0` at the start of a line as field data.
 
 ### Skipping comments
 
