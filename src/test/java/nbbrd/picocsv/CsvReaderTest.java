@@ -585,6 +585,19 @@ public class CsvReaderTest {
     }
 
     @Test
+    public void testDisabledCommentsPreserveLeadingNul() {
+        assertThat(Sample.builder()
+                        .format(RFC4180.toBuilder().comment('\0').build())
+                        .content("\0A,B\r\n#C,\0D\r\n\0")
+                        .rowFields("\0A", "B")
+                        .rowFields("#C", "\0D")
+                        .rowFields("\0")
+                        .build())
+                .is(validWithStrict)
+                .is(validWithLenient);
+    }
+
+    @Test
     public void testIsComment() throws IOException {
         Sample sample = Sample.COMMENTED;
 

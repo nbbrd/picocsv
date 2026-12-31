@@ -162,7 +162,7 @@ public final class Csv {
         }
 
         /**
-         * Character used to comment lines.
+         * Character used to comment lines. The null character (\0) disables comment recognition in the reader.
          * <p>
          * The default value is <code>#</code>.
          *
@@ -657,7 +657,7 @@ public final class Csv {
                     charBuffer,
                     format.getQuote(),
                     format.getDelimiter(),
-                    format.getComment(),
+                    format.getComment() == '\0' ? NO_COMMENT_CODE : format.getComment(),
                     format.isAcceptMissingField() ? STATE_5_MISSING : STATE_4_SINGLE,
                     new char[options.getMaxCharsPerField()],
                     eolType,
@@ -722,6 +722,7 @@ public final class Csv {
         private static final byte EOL_TYPE_DUAL_LENIENT = 22;
 
         private static final int EOF_CODE = -1;
+        private static final int NO_COMMENT_CODE = -2;
 
         /**
          * Reads the next line.

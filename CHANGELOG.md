@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Preserve leading null characters when reading with comments disabled [#285](https://github.com/nbbrd/picocsv/issues/285)
+
 ## [2.6.1] - 2026-11-16
 
 ### Changed
